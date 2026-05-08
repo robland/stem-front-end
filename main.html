@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>App Exercices</title>
+
+<style>
+:root {
+  --primary:#2563eb;
+  --bg:#f8fafc;
+  --card:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter, sans-serif;}
+body{display:flex;min-height:100vh;background:var(--bg);}
+
+/* Layout */
+.container{display:flex;width:100%;}
+.sidebar{
+  width:260px;
+  background:var(--card);
+  padding:20px;
+  border-right:1px solid #e5e7eb;
+}
+.main{flex:1;display:flex;flex-direction:column;padding:20px;gap:15px;}
+.right{width:280px;background:var(--card);padding:20px;border-left:1px solid #e5e7eb;}
+
+/* Cards */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Sidebar */
+.import-box{
+  border:2px dashed #cbd5f5;
+  padding:20px;
+  text-align:center;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.menu h3{margin:10px 0;}
+.menu li{list-style:none;padding:5px;cursor:pointer;border-radius:6px;}
+.menu li:hover{background:#eef2ff;}
+
+/* Table */
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #eee;}
+th{background:#f1f5f9;}
+tr:hover{background:#f9fafb;cursor:pointer;}
+
+/* Buttons */
+button{
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.btn-primary{background:var(--primary);color:white;}
+.btn-outline{border:1px solid #ccc;background:white;}
+
+/* Steps */
+.steps{display:flex;gap:8px;margin-top:10px;}
+.steps button.active{background:var(--primary);color:white;}
+
+/* Pagination */
+.pagination{display:flex;gap:5px;margin-top:10px;}
+
+/* Responsive */
+@media(max-width:1000px){
+  .sidebar{display:none;}
+  .right{display:none;}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="import-box">📁 Importer</div>
+
+  <div class="menu">
+    <h3>Maths</h3>
+    <ul>
+      <li>Fonctions</li>
+      <li>Suites</li>
+      <li>Intégrales</li>
+      <li>Complexes</li>
+    </ul>
+
+    <h3>Physique</h3>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <div class="card">
+    <h2>Liste des exercices</h2>
+
+    <table id="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Titre</th>
+          <th>Difficulté</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="exerciseTitle">Sélectionner un exercice</h2>
+    <div id="exerciseContent">Contenu ici...</div>
+
+    <div class="steps">
+      <button onclick="setStep(1)">1</button>
+      <button onclick="setStep(2)">2</button>
+      <button onclick="setStep(3)">3</button>
+      <button onclick="setStep(4)">4</button>
+      <button class="btn-primary" onclick="nextStep()">Next</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Right -->
+<div class="right">
+  <h3>Aide / Solution</h3>
+  <div class="card" id="solutionBox">Sélectionne un exercice</div>
+</div>
+
+</div>
+
+<script>
+const exercises = Array.from({length:20},(_,i)=>({
+  id:i+1,
+  title:"Exercice "+(i+1),
+  difficulty:["Facile","Moyen","Difficile"][i%3]
+}));
+
+let currentPage=1;
+const perPage=5;
+let currentStep=1;
+
+function renderTable(){
+  const tbody=document.querySelector("tbody");
+  tbody.innerHTML="";
+
+  const start=(currentPage-1)*perPage;
+  const data=exercises.slice(start,start+perPage);
+
+  data.forEach(ex=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${ex.id}</td><td>${ex.title}</td><td>${ex.difficulty}</td>`;
+    tr.onclick=()=>selectExercise(ex);
+    tbody.appendChild(tr);
+  });
+
+  renderPagination();
+}
+
+function renderPagination(){
+  const container=document.getElementById("pagination");
+  container.innerHTML="";
+
+  const pages=Math.ceil(exercises.length/perPage);
+  for(let i=1;i<=pages;i++){
+    const btn=document.createElement("button");
+    btn.textContent=i;
+    btn.className=i===currentPage?"btn-primary":"btn-outline";
+    btn.onclick=()=>{currentPage=i;renderTable();};
+    container.appendChild(btn);
+  }
+}
+
+function selectExercise(ex){
+  document.getElementById("exerciseTitle").textContent=ex.title;
+  document.getElementById("exerciseContent").textContent="Contenu de "+ex.title;
+  document.getElementById("solutionBox").textContent="Solution de "+ex.title;
+}
+
+function setStep(step){
+  currentStep=step;
+  updateSteps();
+}
+
+function nextStep(){
+  if(currentStep<4) currentStep++;
+  updateSteps();
+}
+
+function updateSteps(){
+  document.querySelectorAll(".steps button").forEach((btn,i)=>{
+    if(i<4){
+      btn.classList.toggle("active", i+1===currentStep);
+    }
+  });
+}
+
+renderTable();
+updateSteps();
+</script>
+
+</body>
+</html>

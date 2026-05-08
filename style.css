@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.upload-zone input {
+  margin-top: 10px;
+}
+
+.hint {
+  font-size: 0.9em;
+  color: #777;
+}
+
+.exercise-box {
+  background: #f0f2f7;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 1.05em;
+}
+
+.progress-bar {
+  background: #e0e4ec;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 100%;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  transition: width 0.3s;
+}
+
+.step-qcm p {
+  font-size: 1.1em;
+}
+
+.qcm-list {
+  list-style: none;
+  padding: 0;
+}
+
+.qcm-list li {
+  margin-bottom: 10px;
+}
+
+.qcm-list button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.qcm-list button:hover {
+  background: #f3f6ff;
+  border-color: #2575fc;
+}
+
+.validate-btn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #2575fc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.next-btn {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: #2575fc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.MathJax {
+  display: inline !important;
+}
+
+mjx-container {
+  font-size: 1.1em;
+}
+
+/* Scroll horizontal si formule longue */
+mjx-container[display="true"] {
+  overflow-x: auto;
+}
+
+/* évite les sauts moches */
+mjx-container[display="inline"] {
+  white-space: nowrap;
+}
+
+mjx-container[jax="CHTML"][display="inline"] {
+  display: inline !important;
+  white-space: nowrap;
+  margin: 0 2px;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-light: #3b82f6;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-light);
+}

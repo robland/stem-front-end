@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assistant de résolution d’exercices</title>
+  <script type="module" crossorigin src="/assets/index-CLbKviyz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DJtDYADG.css">
+</head>
+<body>
+  <div class="app-container">
+
+  </div>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [ ['##','##'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true,
+        packages: {'[+]': ['noerrors']}
+      },
+      chtml: {
+        displayAlign: "justify"
+      },
+      options: {
+        processHtmlClass: 'cmath|dmath',
+        ignoreHtmlClass: 'tex2jax_ignore',
+      },
+      loader: {
+        load: ['input/tex','output/chtml','[tex]/noerrors','ui/lazy']
+      }
+    };
+ </script >
+  <!-- script
+          id="MathJax-script"
+          async
+          src="https://cdn.jsdelivr.net/npm/mathjax@4/startup.js">
+
+  </script-->
+    <script
+              id="MathJax-script"
+              async
+              src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js">
+
+      </script>
+
+</body>
+</html>
+
+
